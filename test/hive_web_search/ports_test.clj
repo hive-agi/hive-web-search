@@ -55,8 +55,10 @@
         res (port/search (ddgs/provider gw "yahoo") (ts/query {:query/time-range "month"}))]
     (is (= ["https://a.org"] (mapv :hit/url (get-in res [:ok :answer/hits]))))
     (is (= "ddgs:yahoo" (get-in res [:ok :answer/provider])))
-    (is (= {:query "clojure transducers" :backend "yahoo" :region "wt-wt" :timelimit "m" :max-results 10}
-           (second (first @(:calls gw)))))))
+    (is (= {:query "clojure transducers" :backend "yahoo" :region "us-en" :timelimit "m" :max-results 10}
+           (second (first @(:calls gw))))
+        "no region (wt-wt) is sent as ddgs's own default, us-en")
+    (is (= "de-de" (:region (ddgs/ddgs-request "yahoo" (ts/query {:query/region "de-de"})))))))
 
 (deftest external-providers-are-read-from-the-registry-on-every-call
   (is (= [] (extension/registered-ids)))

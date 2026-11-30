@@ -22,10 +22,23 @@
 
 (m/=> provider-id [:=> [:cat :string] s/ProviderId])
 
+(def default-region
+  "ddgs's own default region. DuckDuckGo's \"wt-wt\" (no region) is not one
+   ddgs understands: measured, yahoo answered no results for it and 7 for
+   us-en, and the wikipedia backend built the host wt.wikipedia.org."
+  "us-en")
+
+(defn ddgs-region
+  "The ddgs region for a Query REGION: `default-region` for \"wt-wt\"."
+  [region]
+  (if (= "wt-wt" region) default-region region))
+
+(m/=> ddgs-region [:=> [:cat s/Region] s/Region])
+
 (defn ddgs-request
   "The DdgsRequest QUERY makes on BACKEND."
   [backend {:query/keys [text region time-range max-results]}]
-  {:query text :backend backend :region region
+  {:query text :backend backend :region (ddgs-region region)
    :timelimit (time-range->timelimit time-range) :max-results max-results})
 
 (m/=> ddgs-request [:=> [:cat :string s/Query] s/DdgsRequest])
