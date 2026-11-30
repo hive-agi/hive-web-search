@@ -9,6 +9,10 @@
    but only while the composite is still the one installed: a searcher
    someone installed after us is left alone.
 
+   It also offers the composite as a `web search` handler (web/offer!) to
+   an addon that contributes `web search` itself, so the host's route
+   reaches the composite whichever path it takes; shutdown withdraws it.
+
    Python is NOT started here: the first DuckDuckGo search starts it.
    `health` is honest: :degraded with the reason and the install command
    when Python, curl_cffi or ddgs is missing or the venv was built for
@@ -31,6 +35,7 @@
             [hive-web-search.port :as port]
             [hive-web-search.schema :as s]
             [hive-web-search.searcher :as searcher]
+            [hive-web-search.web :as web]
             [malli.core :as m]))
 
 ;; SPDX-License-Identifier: MIT
@@ -123,6 +128,7 @@
                 composite (searcher/searcher (constantly providers) (:search/timeout-ms settings))
                 previous ((:get port))]
             ((:set! port) composite)
+            (web/offer! composite)
             (swap! state assoc :lifecycle :active :settings settings :gateway gateway
                    :owned-gateway? (nil? (:ddg/gateway cfg)) :port port
                    :composite composite :previous previous
@@ -135,6 +141,7 @@
   (locking state
     (let [{:keys [lifecycle port composite previous owned-gateway? gateway]} @state]
       (when (= :active lifecycle)
+        (web/withdraw!)
         (when (identical? composite ((:get port)))
           ((:set! port) previous))
         (when owned-gateway? (python/close! gateway))))
