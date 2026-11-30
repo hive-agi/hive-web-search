@@ -103,7 +103,8 @@
                      (conj (str (:python/reason python)
                                 (when (seq (:python/missing python))
                                   (str ": " (str/join ", " (:python/missing python))))
-                                ". Install: " (:python/install python)))
+                                (when-not (str/includes? (str (:python/reason python)) "Install: ")
+                                  (str ". Install: " (:python/install python)))))
                      (seq cooldowns) (conj (str "cooling down: " (pr-str cooldowns)))
                      (seq unknown-providers) (conj (str "unknown providers ignored: " unknown-providers)))]
       {:status (if (seq problems) :degraded :ok)

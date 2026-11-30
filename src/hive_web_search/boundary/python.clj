@@ -185,7 +185,8 @@ def ddgs_text(query, backend, region, timelimit, max_results):
       (r/err :python/unavailable
              {:message (str (:python/reason st)
                             (when (seq (:python/missing st)) (str ": " (str/join ", " (:python/missing st))))
-                            ". Install: " (:python/install st))}))))
+                            (when-not (str/includes? (str (:python/reason st)) "Install: ")
+                              (str ". Install: " (:python/install st))))}))))
 
 (defn- call-helper [fname & args]
   (let [mod ((py 'import-module) helper-module)]
