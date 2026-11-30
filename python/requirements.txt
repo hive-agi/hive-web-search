@@ -1,0 +1,8 @@
+# Python packages the boundary imports. Pinned.
+# Install into a dedicated venv built for the SAME Python minor version as the
+# libpython the host JVM loads (see README, "Install"):
+#   PY=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+#   uv venv --python "$PY" ~/.local/share/hive-web-search/venv
+#   uv pip install --python ~/.local/share/hive-web-search/venv/bin/python -r python/requirements.txt
+curl_cffi==0.13.0
+ddgs==9.16.1

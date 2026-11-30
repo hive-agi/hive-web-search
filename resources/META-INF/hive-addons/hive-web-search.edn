@@ -1,0 +1,12 @@
+{:addon/id           "hive.web-search"
+ :addon/kind         :addon
+ :addon/type         :native
+ :addon/version      "0.1.0"
+ :addon/init-ns      "hive-web-search.addon"
+ :addon/init-fn      "addon-ctor"
+ :addon/capabilities #{:health-reporting}
+ :addon/config       {}
+ :addon/description  "Composite web search: fills basic-tools-mcp's IWebSearcher port with a searcher that asks every registered provider in parallel (DuckDuckGo HTML over curl_cffi, ddgs backends, and any addon registered under :web-search.provider/<id>), de-duplicates by URL, ranks by agreement, and reports per result which providers returned it."
+ :addon/license      "MIT"
+ :addon/maturity     :experimental
+ :addon/trust-class  :foss}

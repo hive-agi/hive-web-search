@@ -1,0 +1,6 @@
+{:lib      io.github.hive-agi/hive-web-search
+ :minor    1
+ :license  {:name "MIT" :url "https://opensource.org/licenses/MIT"}
+ :scm-url  "https://github.com/hive-agi/hive-web-search"
+ :src-dirs ["src" "resources"]
+ :publish  :clojars}
